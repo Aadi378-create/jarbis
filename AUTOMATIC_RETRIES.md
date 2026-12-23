@@ -1,0 +1,5 @@
+# Automatic Groq retries
+
+Temporary network failures, 45-second inference timeouts, HTTP 408/429/500/502/503/504 and stream failures before any answer or tool call has arrived retry automatically up to three times per model round. Backoff starts at one second and doubles. Provider Retry-After seconds or dates override backoff; missing rate-limit headers use a 60-second cooldown. Existing cooldowns are respected between turns. Total automatic waiting is limited to five minutes per round, and longer cooldowns stop immediately without extra requests.
+
+Text chat displays a live retry countdown. Stop cancels pending waits and requests. Completed PC actions are preserved in the current conversation and are never replayed by inference retries. A partial response is not replayed automatically, to avoid duplicated speech or tool-call fragments. Invalid credentials, malformed requests, permissions failures and exhausted retries report an error. These retries do not bypass provider quotas, change billing, add providers or retry Codex tasks.

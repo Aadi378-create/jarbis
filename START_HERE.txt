@@ -1,0 +1,105 @@
+JARVIS - START HERE
+===================
+
+Your app works independently of this ChatGPT conversation.
+Open JARVIS.exe. Right-click its system-tray icon for setup, Doctor, restart,
+project files and this guide. Closing the browser window keeps the background
+service available; Stop JARVIS and exit shuts it down.
+
+WHICH MODE TO USE
+
+Auto / quick replies: Groq handles chat and PC tools. If a configured backup
+is ready, temporary failures switch to Gemini, then local chat. Basic commands
+such as "open notepad", "open calculator", "open paint" and "open file explorer"
+run locally without spending API quota, through your existing PC access policy.
+Other requests still use the model. These shortcuts do not close programs or
+discard unsaved work.
+
+Codex / coding: Uses your saved ChatGPT login for coding and project work.
+It is subject to your account's eligibility and usage limits, including after
+a subscription ends. No paid OpenAI API fallback is enabled. Select this mode
+for follow-up coding instructions that automatic routing doesn't recognize.
+Files start in workspace/projects. Compiler-dependent tests need the relevant
+compiler installed. Generated Logisim circuits include reference truth tables;
+open them in Logisim and verify the circuit before submitting college work.
+
+App-building example: "Make a replica of Swiggy as a local web app with
+restaurant search, menus, cart quantities and a demo checkout. Save the project,
+test it and start a localhost preview." The App builder shortcut fills this
+request and selects Codex; review it before Send. This generates a working
+approximation using sample data. Supply screenshots for precise visual work;
+real orders, payments, restaurant feeds and native APKs require further work.
+Static app previews stay available while JARVIS runs at
+http://127.0.0.1:8792/<project-folder>/ . For example, the demonstration is at
+http://127.0.0.1:8792/swiggy-demo/ . This service is separate from JARVIS's own
+privileged interface and does not run project server code.
+
+Local / offline chat: Uses downloaded Qwen3 1.7B through Ollama. Thinking is off,
+context is limited to 4096 tokens and replies to 256 tokens. It is deliberately
+small for the i5/16 GB laptop. It supports text chat and code suggestions, not
+PC actions, browsing, camera analysis or frontier-model reasoning. Cloud
+services and Codex are bypassed in this mode. Voice recognition can still
+depend on browser/network services: start with text for fully local inference.
+
+Deeper reasoning: A larger Groq model, with the same account quotas and a
+potentially slower reply. Use it when a short quick answer isn't enough.
+
+SETUP WINDOWS - NO CMD REQUIRED
+
+Groq-Setup.exe: encrypted key entry and your existing PC access preference.
+Gemini-Setup.exe: encrypted Gemini API key entry. Keep the API project on the
+Free tier with billing disabled in Google AI Studio. Your Gemini app
+subscription is separate. JARVIS cannot verify Google's billing settings.
+Conversations and tool results go to Google when this backup is used.
+Local-AI-Setup.exe: download/resume the local model after installing Ollama if
+needed. The portable runtime on this laptop is beside the source project in
+the local-ai folder. Do not move or delete that folder without relinking it.
+JARVIS-Doctor.exe: health checks; Test local reply and speed measures actual
+inference on your laptop. It saves workspace/diagnostics.json without keys
+or conversation history.
+Phone-Setup.exe: existing private Tailscale HTTPS phone connection. Both phone
+and PC must be signed in appropriately; the PC must remain awake. This is a
+remote JARVIS interface, not Android lock-screen bypass or app automation.
+
+IF SOMETHING FAILS
+
+1. Stop the current action. Use tray > Restart JARVIS.
+2. Open Doctor and run the health check. For local problems, test a local reply.
+3. If Groq is rate-limited, wait for its cooldown. Automatic retries are bounded
+   and cannot bypass provider quotas. A partial reply is not replayed.
+4. If a key is missing/rejected, reopen the corresponding setup window, save
+   privately, then restart. Never paste keys into chats or public repositories.
+5. If local inference is slow, close unused high-memory apps and VMware when
+   you do not need it. The first reply loads the model and is usually slower.
+6. If Codex cannot authenticate, sign in with ChatGPT in the official Codex app
+   or use Login-Codex.cmd. Do not switch to API billing unless you intend to pay.
+7. Re-run JARVIS_Setup.exe to repair the app. Updates preserve workspace,
+   node_modules and .env.local; settings are copied to workspace/backups before
+   updating. A downloaded update does not include the large local model.
+
+KEEP YOUR WORK
+
+workspace/projects: code and Logisim files.
+workspace/memory.json: saved preferences/findings; this is contextual memory,
+not model training. Ask JARVIS to remember, recall or forget a fact.
+Export chat saves a Markdown transcript. Chat displayed in the app is temporary.
+workspace/backups: private settings snapshots made by the updater. Stop JARVIS
+before manually restoring a known-good JSON file. Keep backups private; keys
+are encrypted for this Windows account and may not work on another PC.
+
+To continue developing later, keep JARVIS_Gemini_Edition.zip and the source.
+Run npm.cmd test and npm.cmd run build in the source folder after changes.
+The native launchers have matching C# source in scripts. Do not package
+workspace, .env.local or API keys when sharing the project.
+
+KNOWN LIMITS
+
+Full access means normal Windows-account access, not Windows administrator
+elevation. Custom-drawn/elevated/locked applications may be unavailable.
+Stop cancels tracked tasks, but independently spawned programs may remain.
+Hand tracking controls JARVIS panels, not the Windows mouse or every app.
+No free hosted provider promises unlimited access. No background self-training
+or automatic rewriting of JARVIS is implemented.
+
+You own the source and can keep building it. Start small, verify each feature,
+and keep a working backup before the next change.

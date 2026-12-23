@@ -1,0 +1,23 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.jarvis.devicecompanion" android:versionCode="3" android:versionName="0.3.0">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
+    <uses-permission android:name="android.permission.INTERNET"/><uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <queries><intent><action android:name="android.speech.action.RECOGNIZE_SPEECH"/></intent>
+        <package android:name="com.android.chrome"/>
+        <package android:name="com.google.android.youtube"/>
+        <package android:name="com.oneplus.calculator"/>
+        <package android:name="com.oplus.calculator"/>
+        <package android:name="com.coloros.calculator"/>
+        <package android:name="com.google.android.calculator"/>
+        <package android:name="com.android.calculator2"/>
+    </queries>
+    <application android:label="Jarvis Companion" android:allowBackup="false" android:usesCleartextTraffic="false"
+        android:theme="@android:style/Theme.Material.NoActionBar" android:supportsRtl="true">
+        <activity android:name=".AssistantActivity" android:exported="false"/><activity android:name=".MainActivity" android:exported="true" android:excludeFromRecents="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
+
