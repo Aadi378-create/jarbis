@@ -20,7 +20,8 @@
     "setup": "node scripts/setup.mjs",
     "login": "node scripts/login.mjs",
     "test:gemini": "node --test test/antigravity.test.mjs test/gemini*.test.mjs test/mcp-allowlist.test.mjs test/warm.test.mjs test/pc.test.mjs",
-    "start:fast": "node scripts/start.mjs --production"
+    "start:fast": "node scripts/start.mjs --production",
+    "prebuild": "node scripts/vendor-wasm.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.115.0",

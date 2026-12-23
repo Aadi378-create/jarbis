@@ -10,3 +10,5 @@ This private repository contains the current Bedrock desktop assistant, the Andr
 6. Launchers may be rebuilt from the C# files in scripts; Android companion build steps are in android-companion/README.md. Use only your own keys and local/private deployment.
 
 The historic documentation may refer to earlier providers; this page describes the current entry points. Existing Windows PC controls and phone pairing require explicit user authorization. Do not expose the localhost control server publicly. The AWS account eligibility issue is external to this app.
+
+Run .\Build-Windows-Launchers.ps1 using Windows PowerShell to rebuild the nine native launchers from source. The installer source needs an embedded release ZIP and is intentionally not built by this script. The npm prebuild step automatically vendors the MediaPipe WASM assets from the locked dependency before creating dist.
